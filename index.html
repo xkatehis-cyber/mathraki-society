@@ -1,0 +1,268 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Mathraki Society of New York&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="app"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const members = [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'Maria Konstantinou', location: 'Astoria Queens', origin: 'Avlaki', generation: '2nd Generation' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'Andreas Papas', location: 'Bay Ridge Brooklyn', origin: 'Limonari', generation: '1st Generation' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'Sofia Dimitriou', location: 'Manhattan', origin: 'Mathraki Village', generation: '3rd Generation' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'Georgios Nikolaou', location: 'Astoria Queens', origin: 'Avlaki', generation: '1st Generation' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'Elena Vasiliou', location: 'Long Island City', origin: 'Limonari', generation: '2nd Generation' },</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{ name: 'Dimitris Kostas', location: 'Staten Island', origin: 'Mathraki Village', generation: '2nd Generation' }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>let isMember = false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let searchTerm = '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function render() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const filteredMembers = members.filter(m =&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>searchTerm === '' ||</p>
+<p class="p1"><span class="Apple-converted-space">                </span>m.name.toLowerCase().includes(searchTerm.toLowerCase()) ||</p>
+<p class="p1"><span class="Apple-converted-space">                </span>m.location.toLowerCase().includes(searchTerm.toLowerCase())</p>
+<p class="p1"><span class="Apple-converted-space">            </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const app = document.getElementById('app');</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!isMember) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-8 px-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="max-w-6xl mx-auto text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h1 class="text-4xl font-bold mb-2"&gt;Mathraki Society of New York&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-blue-100"&gt;Connecting our island community across generations&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="max-w-6xl mx-auto px-4 py-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button id="toggleBtn" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>View as Member (Demo)</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-white rounded-xl shadow-lg p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 class="text-3xl font-bold text-center mb-6"&gt;Our Growing Community&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-5xl font-bold text-blue-600"&gt;127&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-gray-600 mt-2"&gt;Members&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-5xl font-bold text-blue-600"&gt;43&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-gray-600 mt-2"&gt;Families&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-5xl font-bold text-blue-600"&gt;3&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-gray-600 mt-2"&gt;Generations&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-5xl font-bold text-blue-600"&gt;15&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-gray-600 mt-2"&gt;NYC Areas&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-white rounded-xl shadow-lg p-8 relative" style="min-height: 300px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="absolute inset-0 backdrop-blur-sm bg-white/40 rounded-xl flex items-center justify-center z-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-6xl mb-4"&gt;🔒&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;h3 class="text-2xl font-bold mb-3"&gt;Members-Only Directory&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="text-gray-600 mb-6"&gt;Join to connect with 127 fellow Mathraki families&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;button class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold w-full hover:bg-blue-700"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>Become a Member</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="grid grid-cols-3 md:grid-cols-6 gap-4 blur-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-gray-100 rounded-lg p-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-4xl mb-2"&gt;👤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-sm text-gray-600"&gt;Member&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-gray-100 rounded-lg p-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-4xl mb-2"&gt;👤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-sm text-gray-600"&gt;Member&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-gray-100 rounded-lg p-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-4xl mb-2"&gt;👤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-sm text-gray-600"&gt;Member&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-gray-100 rounded-lg p-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-4xl mb-2"&gt;👤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-sm text-gray-600"&gt;Member&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-gray-100 rounded-lg p-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-4xl mb-2"&gt;👤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-sm text-gray-600"&gt;Member&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-gray-100 rounded-lg p-4 text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-4xl mb-2"&gt;👤&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div class="text-sm text-gray-600"&gt;+121&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-white rounded-xl shadow-lg p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 class="text-2xl font-bold mb-6"&gt;Meet Some of Our Members&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="grid md:grid-cols-2 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="border-2 border-blue-100 rounded-lg p-6 bg-blue-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;h3 class="text-xl font-bold mb-1"&gt;Maria Konstantinou&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="text-blue-600 mb-2"&gt;From Avlaki&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="text-gray-600"&gt;2nd Generation - Astoria Queens&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="border-2 border-blue-100 rounded-lg p-6 bg-blue-50"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;h3 class="text-xl font-bold mb-1"&gt;Andreas Papas&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="text-blue-600 mb-2"&gt;From Limonari&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="text-gray-600"&gt;1st Generation - Bay Ridge Brooklyn&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-xl shadow-lg p-8 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 class="text-2xl font-bold mb-6 text-center"&gt;What Our Members Say&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="grid md:grid-cols-2 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-white/10 backdrop-blur rounded-lg p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="italic mb-4"&gt;I found my fathers childhood friend through the directory! We had dinner last week and shared stories about old Mathraki. Priceless.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="font-semibold"&gt;- Andreas P., Member since 2023&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="bg-white/10 backdrop-blur rounded-lg p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="italic mb-4"&gt;As a third-generation Greek-American, this community helped me reconnect with my roots and learn about my family island heritage.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;p class="font-semibold"&gt;- Sofia D., Member since 2023&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const memberCards = filteredMembers.map(member =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="border-2 border-gray-200 rounded-lg p-6 hover:border-blue-400 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;h3 class="text-xl font-bold mb-2"&gt;${member.name}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-blue-600 mb-1"&gt;From ${member.origin}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-600 mb-1"&gt;${member.generation}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-gray-600"&gt;Location: ${member.location}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="mt-3 text-blue-600 font-semibold hover:text-blue-700"&gt;💬 Send Message&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`).join('');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="min-h-screen bg-gradient-to-br from-blue-50 to-blue-100"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-8 px-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="max-w-6xl mx-auto text-center"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h1 class="text-4xl font-bold mb-2"&gt;Mathraki Society of New York&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-blue-100"&gt;Connecting our island community across generations&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="max-w-6xl mx-auto px-4 py-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="text-center mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button id="toggleBtn" class="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>View as Non-Member (Demo)</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="space-y-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-green-600 text-white rounded-xl p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 class="text-2xl font-bold mb-1"&gt;Welcome Back Member&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;p&gt;You have access to our complete member directory&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-white rounded-xl shadow-lg p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>type="text"</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>id="searchInput"</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>placeholder="Search by name or location..."</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="bg-white rounded-xl shadow-lg p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h2 class="text-2xl font-bold mb-6"&gt;Member Directory&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="grid md:grid-cols-2 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>${memberCards}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div class="grid md:grid-cols-3 gap-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-white rounded-xl shadow-lg p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-4xl mb-3"&gt;📖&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 class="text-lg font-bold mb-2"&gt;Recipe Collection&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="text-gray-600 text-sm mb-4"&gt;Traditional Mathraki dishes shared by members&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;a href="#" class="text-blue-600 font-semibold hover:text-blue-700"&gt;Browse Recipes →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-white rounded-xl shadow-lg p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-4xl mb-3"&gt;📅&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 class="text-lg font-bold mb-2"&gt;Upcoming Events&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="text-gray-600 text-sm mb-4"&gt;Community gatherings and celebrations&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;a href="#" class="text-blue-600 font-semibold hover:text-blue-700"&gt;View Calendar →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div class="bg-white rounded-xl shadow-lg p-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div class="text-4xl mb-3"&gt;🌍&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 class="text-lg font-bold mb-2"&gt;Travel Resources&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;p class="text-gray-600 text-sm mb-4"&gt;Tips for visiting Mathraki&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;a href="#" class="text-blue-600 font-semibold hover:text-blue-700"&gt;Learn More →&lt;/a&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const searchInput = document.getElementById('searchInput');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (searchInput) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>searchInput.value = searchTerm;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const toggleBtn = document.getElementById('toggleBtn');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (toggleBtn) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>toggleBtn.addEventListener('click', function() {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>isMember = !isMember;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const searchInput = document.getElementById('searchInput');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (searchInput) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>searchInput.addEventListener('input', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>searchTerm = e.target.value;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>render();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
